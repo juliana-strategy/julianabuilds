@@ -3784,10 +3784,10 @@ a fixed taxonomy over an algorithmic feed for legibility and defensibility.</li>
 <h3>What this project demonstrates</h3>
 <ul><li>Turned a scattered, manual search into one list with clear categories.</li><li>Was honest about the data boundary: sample listings until scans are scheduled.</li></ul>
 </div></div></section>
-<section class="prd" id="wanderline"><div><p class="kicker">Product requirements</p><h2>Wanderline</h2><p>Name any neighborhood and an AI guide plans a walking tour, writes each stop, and narrates it automatically as you arrive.</p><div><a href="https://wanderline-app.lovable.app" target="_blank" rel="noopener">Live ↗</a></div><div class="glance"><div class="g-row"><span class="g-stat g-live">Live</span><span class="g-role">Solo: research, PRD and build</span></div><dl><dt>Problem</dt><dd>People walk past interesting places without knowing their story.</dd><dt>North star</dt><dd>60% of started tours reach the last stop (target)</dd></dl></div><div><h3>Wanderline</h3>
+<section class="prd" id="wonderguide"><div><p class="kicker">Product requirements</p><h2>Wonderguide</h2><p>Name any neighborhood and an AI guide plans a walking tour, writes each stop, and narrates it automatically as you arrive.</p><div><a href="https://wanderline-app.lovable.app" target="_blank" rel="noopener">Live ↗</a></div><div class="glance"><div class="g-row"><span class="g-stat g-live">Live</span><span class="g-role">Solo: research, PRD and build</span></div><dl><dt>Problem</dt><dd>People walk past interesting places without knowing their story.</dd><dt>North star</dt><dd>60% of started tours reach the last stop (target)</dd></dl></div><div><h3>Wonderguide</h3>
 <h4>Name a place and an AI guide plans a walking tour, writes each stop, and reads it aloud the moment you arrive.</h4>
 <blockquote>
-<p><strong>The 30-second version.</strong> Audio tours exist for famous museums, not for the neighborhood you are standing in. Wanderline lets a user type any place or use their location, choose what to lean into (history, architecture, food, street art, hidden gems) and a length of 3, 5 or 8 stops. AI plans the route and writes each stop, and narration starts automatically, by GPS, as the walker approaches. Built solo with AI-assisted development.</p>
+<p><strong>The 30-second version.</strong> Audio tours exist for famous museums, not for the neighborhood you are standing in. Wonderguide lets a user type any place or use their location, choose what to lean into (history, architecture, food, street art, hidden gems) and a length of 3, 5 or 8 stops. AI plans the route and writes each stop, and narration starts automatically, by GPS, as the walker approaches. Built solo with AI-assisted development.</p>
 </blockquote>
 <p><strong>Live:</strong> <a href="https://wanderline-app.lovable.app" target="_blank" rel="noopener">https://wanderline-app.lovable.app</a></p>
 <h3>Problem</h3>
@@ -5109,7 +5109,7 @@ The single hardest trade-off (localStorage only) is also the build's biggest fra
 (function(){
   var secs=document.querySelectorAll('section.prd'), empty=document.getElementById('empty');
   function show(){
-    var id=decodeURIComponent((location.hash||'').slice(1)), hit=null; var alias={'kindred-spirits':'closer','luli':'marys-keepsake'}; if(alias[id])id=alias[id];
+    var id=decodeURIComponent((location.hash||'').slice(1)), hit=null; var alias={'kindred-spirits':'closer','luli':'marys-keepsake','wanderline':'wonderguide'}; if(alias[id])id=alias[id];
     for(var i=0;i<secs.length;i++){var on=secs[i].id===id; secs[i].classList.toggle('on',on); if(on)hit=secs[i];}
     empty.classList.toggle('on',!hit);
     if(hit){var h=hit.querySelector('h2'); document.title=(h?h.textContent.trim()+' PRD':'PRD')+' | Juliana Cardona Mejia'; window.scrollTo(0,0);}
