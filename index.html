@@ -576,7 +576,7 @@ const L = s => "https://" + s + ".lovable.app";
 const apps = [
  ["Splitcheck","fintech","Snap the bill, share a link, everyone taps what they had. Tax and tip split to the cent.",L("splitcheck-app"),"splitcheck","live use"],
  ["Wonderguide","ai productivity","An AI walking tour that writes and narrates each stop as you arrive.","https://wonderguide.julianabuilds.app","wonderguide","live"],
- ["Question Architect","ai productivity","Ten structural elements that turn a vague request into a precise AI prompt.","https://prompts.julianabuilds.app","question-architect","live"],
+ ["Question Architect","ai productivity","Ten structural elements that turn a vague request into a precise AI prompt.","https://prompts.julianabuilds.app","question-architect","live",null,null,"https://github.com/juliana-strategy/think-a-prompt"],
  ["LabLens","ai health","Reads a lab report, explains flagged values in plain language, and preps questions for the appointment.","https://lablens.julianabuilds.app","lab-insights","live"],
  ["Tandem","productivity","A shared focus room for two cofounders: a block starts only when both press start.","https://tandem.julianabuilds.app","tandem","live"],
  ["Vibe Check","ai social","Dating apps reward endless texting. Here, an AI interview builds your profile, and every match starts with one 15-minute video call.","https://vibecheck.julianabuilds.app/demo","vibe-check","demo"],
@@ -634,8 +634,8 @@ function badge(st){return st.split(" ").map(k=>`<span class="st ${BADGES[k][1]}"
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const a = (t,h) => `<a href="${h}" target="_blank" rel="noopener">${esc(t)}</a>`;
 function cardHTML(x){
-  const [n,f,d,u,id,st,extra,demo]=x;
-  return `<article class="card"><div class="tag">${badge(st)}</div><h3>${esc(n)}</h3><p>${esc(d)}</p><div class="links">${u?a(extra?"Open V2":"Open the app",u):""}${(extra||[]).map(l=>a(l[0],l[1])).join("")}${a("Read the PRD",PRD+id)}</div>${demo?`<p class="demo">Demo, no sign in: ${a(demo[0],demo[1])}</p>`:""}</article>`;
+  const [n,f,d,u,id,st,extra,demo,code]=x;
+  return `<article class="card"><div class="tag">${badge(st)}</div><h3>${esc(n)}</h3><p>${esc(d)}</p><div class="links">${u?a(extra?"Open V2":"Open the app",u):""}${(extra||[]).map(l=>a(l[0],l[1])).join("")}${a("Read the PRD",PRD+id)}${code?a("View code",code):""}</div>${demo?`<p class="demo">Demo, no sign in: ${a(demo[0],demo[1])}</p>`:""}</article>`;
 }
 document.getElementById("course").innerHTML = course.map(([t,n,d,ls])=>{const [tt,st]=t.split("|");return `<article class="card"><div class="tag">${esc(tt)}${st?" "+badge(st):""}</div><h3>${esc(n)}</h3><p>${esc(d)}</p><div class="links">${ls.map(l=>a(l[0],l[1])).join("")}</div></article>`}).join("");
 let stage="all", topic="all", expanded=false;
